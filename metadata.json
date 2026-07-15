@@ -1,0 +1,6 @@
+{
+  "name": "Amal - Executive Portfolio",
+  "description": "A professional standalone single-page portfolio website for Amal, Executive Secretary & Office Manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

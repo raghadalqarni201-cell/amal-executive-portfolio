@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amal — Executive Secretary & Office Manager</title>
+    
+    <!-- Google Fonts: Inter (English UI), Cairo & Almarai (Arabic Typography), Plus Jakarta Sans (Headers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1D4E89', // Classic Blue (Pantone 19-4052)
+              accent: '#A4623C',  // Adobe Terracotta (Pantone 17-1340)
+              bgsoft: '#F9F6F0',  // Soft off-white / cream
+              darkBlue: '#13355C',
+              lightBlue: '#E2ECF7',
+              bordersoft: '#EAE6DF'
+            },
+            fontFamily: {
+              sans: ['Inter', 'Cairo', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'Almarai', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Custom Style Sheet for bespoke effects and animations -->
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0F1D;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1D4E89;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #A4623C;
+      }
+
+      /* Custom grid decorative pattern */
+      .grid-pattern {
+        background-size: 24px 24px;
+        background-image: linear-gradient(to right, rgba(96, 165, 250, 0.04) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(96, 165, 250, 0.04) 1px, transparent 1px);
+      }
+
+      /* Dynamic system glow */
+      .glow-pulse {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+        animation: glowPulse 2s infinite;
+      }
+      @keyframes glowPulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+      }
+
+      /* Elegant fade-in transition */
+      .fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Slow hover transition properties */
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -10px rgba(96, 165, 250, 0.15);
+        border-color: #E29A6F !important;
+      }
+
+      /* CSS for handling English body font */
+      body {
+        font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      }
+
+      /* Sophisticated Dark Theme Overrides */
+      body {
+        background-color: #0A0F1D !important;
+        color: #F1F5F9 !important;
+      }
+      .bg-bgsoft {
+        background-color: #0A0F1D !important;
+      }
+      .bg-white {
+        background-color: #121B2E !important;
+        border-color: #1E293B !important;
+      }
+      .border-bordersoft {
+        border-color: #1E293B !important;
+      }
+      .divide-bordersoft > :not([hidden]) ~ :not([hidden]) {
+        border-color: #1E293B !important;
+      }
+      .text-gray-800, .text-gray-700 {
+        color: #E2E8F0 !important;
+      }
+      .text-gray-600 {
+        color: #94A3B8 !important;
+      }
+      .text-gray-500 {
+        color: #64748B !important;
+      }
+      
+      /* Accent colors & text readability in dark theme */
+      .text-primary {
+        color: #ADC8EB !important;
+      }
+      .text-accent {
+        color: #E29A6F !important;
+      }
+      .bg-primary {
+        background-color: #1D4E89 !important; /* Rich deep blue button */
+      }
+      .bg-primary:hover {
+        background-color: #2b67ad !important;
+      }
+      .bg-accent {
+        background-color: #A4623C !important; /* Warm terracotta button */
+      }
+      .bg-accent:hover {
+        background-color: #bd7348 !important;
+      }
+      .bg-lightBlue {
+        background-color: #16223F !important;
+        color: #ADC8EB !important;
+      }
+      .border-primary/20 {
+        border-color: rgba(173, 200, 235, 0.2) !important;
+      }
+      .bg-primary/20 {
+        background-color: rgba(173, 200, 235, 0.2) !important;
+      }
+      
+      /* Header & Navigation Styles */
+      header {
+        background-color: rgba(10, 15, 29, 0.9) !important;
+        border-color: #1E293B !important;
+      }
+      .hover\:text-primary:hover {
+        color: #ADC8EB !important;
+      }
+      
+      /* Input overrides */
+      input, textarea {
+        background-color: #121B2E !important;
+        border-color: #1E293B !important;
+        color: #F8FAFC !important;
+      }
+      input:focus, textarea:focus {
+        border-color: #ADC8EB !important;
+        outline: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-bgsoft text-gray-800 selection:bg-lightBlue min-h-screen flex flex-col grid-pattern">
+
+    <!-- TOP HEADER / TRANSPARENT NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-bgsoft/90 border-b border-bordersoft transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Brand/Name with status tracker -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-lg shadow-sm border border-darkBlue">
+            A
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-xl tracking-wide text-primary">Amal</span>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 glow-pulse"></span>
+              <span class="text-[10px] font-mono tracking-wider text-gray-500 uppercase">EXECUTIVE OFFICE MANAGER</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-600">
+          <a href="#home" class="hover:text-primary transition-colors py-2">Home</a>
+          <a href="#competencies" class="hover:text-primary transition-colors py-2">Core Competencies</a>
+          <a href="#journey" class="hover:text-primary transition-colors py-2">Professional Journey</a>
+          <a href="#skills" class="hover:text-primary transition-colors py-2">Administrative Tech</a>
+          <a href="#contact" class="hover:text-primary transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Right Side: System Status -->
+        <div class="flex items-center gap-4">
+          <!-- Live Status Indicator (Desktop Only) -->
+          <div class="hidden lg:flex flex-col items-end text-right font-mono text-[10px] text-gray-500 border-r border-bordersoft pr-4 mr-2">
+            <span class="text-emerald-600 font-bold">STATUS: ACTIVE</span>
+            <span>OFFICE SYSTEM: ONLINE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN PORTFOLIO BODY -->
+    <main class="flex-grow">
+      
+      <!-- HERO SECTION -->
+      <section id="home" class="relative py-12 lg:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Left Side: Content introduction -->
+            <div class="lg:col-span-7 space-y-6 text-start fade-in">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lightBlue border border-primary/20 text-xs font-semibold text-primary tracking-wide">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent"></i>
+                <span>Distinguished Executive Support</span>
+              </div>
+              
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-primary leading-tight tracking-tight">
+                Amal <br />
+                <span class="text-accent text-3xl sm:text-4xl lg:text-5xl font-medium mt-2 block font-sans">Executive Secretary & Office Manager</span>
+              </h1>
+              
+              <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+                Welcome to the professional portfolio of Amal. Providing high-level administrative leadership, seamless workflow optimization, and trusted gatekeeping for C-suite executives.
+              </p>
+
+              <div class="p-5 rounded-2xl bg-white border border-bordersoft shadow-sm max-w-2xl">
+                <p class="text-sm sm:text-base text-gray-700 leading-relaxed italic">
+                  With over a decade of dedicated expertise in elite corporate administration, I specialize in transforming complex organizational demands into streamlined, flawless operations. Serving as a trusted liaison for executive boards, managing high-profile calendars, and safeguarding absolute confidentiality are the cornerstones of my practice.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-4 pt-2">
+                <a href="#contact" class="px-6 py-3.5 rounded-xl bg-primary text-white font-medium hover:bg-darkBlue shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2" id="cta-primary">
+                  <span>Initiate Consultation</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#journey" class="px-6 py-3.5 rounded-xl border border-primary text-primary font-medium hover:bg-white transition-all duration-300 flex items-center gap-2" id="cta-secondary">
+                  <span>View Milestones</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Side: Prestigious Credentials Panel with live timezone clocks -->
+            <div class="lg:col-span-5 fade-in" style="animation-delay: 200ms;">
+              <div class="relative bg-white rounded-3xl p-6 sm:p-8 border border-bordersoft shadow-xl space-y-6 max-w-md mx-auto">
+                <div class="absolute -top-4 -right-4 w-12 h-12 rounded-2xl bg-accent flex items-center justify-center text-white shadow-md">
+                  <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+
+                <!-- Credential Header -->
+                <div class="border-b border-bordersoft pb-4">
+                  <div class="text-[10px] font-mono text-accent uppercase tracking-widest font-bold">OFFICE OF THE EXECUTIVE SECRETARY</div>
+                  <h3 class="font-display font-bold text-lg text-primary mt-1">Amal</h3>
+                  <p class="text-xs text-gray-500 font-mono">EXECUTIVE OFFICE MANAGER</p>
+                </div>
+
+                <!-- Live World Clock for Global Office Operations -->
+                <div class="bg-bgsoft rounded-2xl p-4 border border-bordersoft space-y-3">
+                  <div class="flex items-center justify-between text-[10px] font-mono text-gray-500">
+                    <span class="flex items-center gap-1.5">
+                      <i data-lucide="clock" class="w-3.5 h-3.5 text-primary animate-spin" style="animation-duration: 10s;"></i>
+                      GLOBAL TIMEZONES
+                    </span>
+                    <span class="text-accent font-bold">REAL-TIME SYNC</span>
+                  </div>
+                  
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white p-2.5 rounded-xl border border-bordersoft">
+                      <div class="text-[10px] font-bold text-primary font-mono">NEW YORK</div>
+                      <div id="clock-est" class="text-xs font-mono font-bold text-gray-700 mt-1">--:--:--</div>
+                      <div class="text-[9px] text-gray-400 font-mono">EST (UTC-5)</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-bordersoft">
+                      <div class="text-[10px] font-bold text-primary font-mono">LONDON</div>
+                      <div id="clock-gmt" class="text-xs font-mono font-bold text-gray-700 mt-1">--:--:--</div>
+                      <div class="text-[9px] text-gray-400 font-mono">BST (UTC+1)</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-bordersoft">
+                      <div class="text-[10px] font-bold text-accent font-mono">DUBAI</div>
+                      <div id="clock-gst" class="text-xs font-mono font-bold text-gray-700 mt-1">--:--:--</div>
+                      <div class="text-[9px] text-gray-400 font-mono">GST (UTC+4)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Credential items -->
+                <div class="space-y-3.5 text-start">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-lightBlue flex items-center justify-center text-primary flex-shrink-0">
+                      <i data-lucide="shield" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-bold text-primary">Confidentiality Status</h4>
+                      <p class="text-xs text-gray-600">Top-Tier NDA & Board Secret Clearing</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-lightBlue flex items-center justify-center text-primary flex-shrink-0">
+                      <i data-lucide="check-square" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-bold text-primary">Board Liaison Authority</h4>
+                      <p class="text-xs text-gray-600">Primary Intermediary for Corporate Directorates</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-lightBlue flex items-center justify-center text-primary flex-shrink-0">
+                      <i data-lucide="calendar" class="w-4.5 h-4.5"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-bold text-primary">Resource Orchestrator</h4>
+                      <p class="text-xs text-gray-600">Elite Level Scheduling & Multi-site Logistics</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic status bar -->
+                <div class="pt-2 border-t border-bordersoft flex items-center justify-between text-[10px] font-mono text-gray-400">
+                  <span>REF ID: AMAL-EM-2026</span>
+                  <span class="text-emerald-500 font-bold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    SECURE VERIFIED
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS PANEL STRIP -->
+      <section class="py-8 bg-white border-y border-bordersoft shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-x divide-y lg:divide-y-0 divide-bordersoft">
+            
+            <!-- Stat 1 -->
+            <div class="space-y-1.5 text-center p-2">
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-primary">10+</div>
+              <div class="text-xs sm:text-sm text-gray-500 font-medium">Years Executive Support</div>
+            </div>
+            
+            <!-- Stat 2 -->
+            <div class="space-y-1.5 text-center p-2">
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-accent">99.8%</div>
+              <div class="text-xs sm:text-sm text-gray-500 font-medium">Calendar Optimization</div>
+            </div>
+            
+            <!-- Stat 3 -->
+            <div class="space-y-1.5 text-center p-2">
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-primary">500+</div>
+              <div class="text-xs sm:text-sm text-gray-500 font-medium">VIP Board Meetings</div>
+            </div>
+            
+            <!-- Stat 4 -->
+            <div class="space-y-1.5 text-center p-2">
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-accent">A+</div>
+              <div class="text-xs sm:text-sm text-gray-500 font-medium">Confidentiality Rating</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE COMPETENCIES SECTION -->
+      <section id="competencies" class="py-16 sm:py-24 bg-bgsoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-primary">Core Competencies</h2>
+            <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+              Meticulously designed administrative structures to elevate C-suite productivity and institutional prestige.
+            </p>
+          </div>
+
+          <!-- Competency checklist cards grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Competency Card 1 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-bordersoft shadow-sm card-hover flex flex-col justify-between text-start">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-lightBlue text-primary flex items-center justify-center">
+                  <i data-lucide="calendar" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-primary">Calendar & Meeting Optimization</h3>
+                  <p class="text-[11px] font-mono text-accent mt-1 tracking-wider uppercase">CALENDAR & MEETINGS</p>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  Strategic scheduling, time-blocking, and seamless integration of high-priority executive engagements. Complete management of complex agendas with absolute precision.
+                </p>
+              </div>
+              <ul class="space-y-2 mt-6 pt-6 border-t border-bordersoft" id="comp1-bullets">
+                <!-- Bullet elements injected dynamically by JS -->
+              </ul>
+            </div>
+
+            <!-- Competency Card 2 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-bordersoft shadow-sm card-hover flex flex-col justify-between text-start">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-lightBlue text-primary flex items-center justify-center">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-primary">High-Level Executive Assistance</h3>
+                  <p class="text-[11px] font-mono text-accent mt-1 tracking-wider uppercase">EXECUTIVE SUPPORT</p>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  Providing authoritative, high-diplomacy gatekeeping and administrative support directly to C-suite executives, directors, and corporate board members.
+                </p>
+              </div>
+              <ul class="space-y-2 mt-6 pt-6 border-t border-bordersoft" id="comp2-bullets">
+                <!-- Bullet elements injected dynamically by JS -->
+              </ul>
+            </div>
+
+            <!-- Competency Card 3 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-bordersoft shadow-sm card-hover flex flex-col justify-between text-start">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-lightBlue text-primary flex items-center justify-center">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-primary">Correspondence & Document Management</h3>
+                  <p class="text-[11px] font-mono text-accent mt-1 tracking-wider uppercase">DOCUMENTATION & ARCHIVE</p>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  Drafting, reviewing, and safeguarding highly confidential executive correspondence, official minutes, and high-impact institutional document vaults.
+                </p>
+              </div>
+              <ul class="space-y-2 mt-6 pt-6 border-t border-bordersoft" id="comp3-bullets">
+                <!-- Bullet elements injected dynamically by JS -->
+              </ul>
+            </div>
+
+            <!-- Competency Card 4 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-bordersoft shadow-sm card-hover flex flex-col justify-between text-start">
+              <div class="space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-lightBlue text-primary flex items-center justify-center">
+                  <i data-lucide="plane" class="w-6 h-6 animate-pulse" style="animation-duration: 4s;"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-xl text-primary">Travel & Event Coordination</h3>
+                  <p class="text-[11px] font-mono text-accent mt-1 tracking-wider uppercase">TRAVEL & LOGISTICS</p>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  End-to-end orchestration of complex domestic and international travel itineraries, luxury logistics, and high-prestige executive corporate events.
+                </p>
+              </div>
+              <ul class="space-y-2 mt-6 pt-6 border-t border-bordersoft" id="comp4-bullets">
+                <!-- Bullet elements injected dynamically by JS -->
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE / JOURNEY SECTION -->
+      <section id="journey" class="py-16 sm:py-24 bg-white border-t border-bordersoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-primary">
+              <span class="lang-en">Professional Journey</span>
+              <span class="lang-ar">المسيرة المهنية</span>
+            </h2>
+            <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+              <span class="lang-en">A decade of executive leadership, administrative excellence, and C-suite partnership.</span>
+              <span class="lang-ar">عقد من القيادة الإدارية والتميز والشركات الاستراتيجية مع الإدارة التنفيذية العليا.</span>
+            </p>
+          </div>
+
+          <!-- Vertical Timeline layout -->
+          <div class="relative max-w-4xl mx-auto">
+            <!-- Central Line -->
+            <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-primary/20 -translate-x-1/2"></div>
+            
+            <div class="space-y-12">
+              
+              <!-- Timeline Milestone 1 -->
+              <div class="relative flex flex-col sm:flex-row items-stretch sm:justify-between group">
+                <div class="absolute left-4 sm:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-white shadow -translate-x-1/2 top-4 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+                
+                <div class="w-full sm:w-[45%] pl-10 sm:pl-0 sm:text-right text-start order-2 sm:order-1">
+                  <div class="bg-bgsoft rounded-2xl p-6 border border-bordersoft transition-all duration-300 hover:border-primary hover:shadow-sm">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-primary text-white text-[10px] font-mono tracking-wider mb-3">2021 - PRESENT</span>
+                    <h3 class="font-display font-bold text-lg text-primary">Senior Executive Assistant to the Chief Executive Officer</h3>
+                    <p class="text-xs text-accent font-semibold mt-1 font-mono">Elite Global Holdings</p>
+                    <p class="text-sm text-gray-600 leading-relaxed mt-3">Directly support the CEO and Board of Directors. Manage complex cross-functional schedules, translate strategic visions into execution guides, and act as the primary liaison for international VIP stakeholders.</p>
+                  </div>
+                </div>
+                
+                <div class="hidden sm:block w-[10%]"></div>
+                <div class="hidden sm:block w-[45%] order-3"></div>
+              </div>
+
+              <!-- Timeline Milestone 2 -->
+              <div class="relative flex flex-col sm:flex-row items-stretch sm:justify-between group">
+                <div class="absolute left-4 sm:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow -translate-x-1/2 top-4 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+                
+                <div class="hidden sm:block w-[45%]"></div>
+                <div class="hidden sm:block w-[10%]"></div>
+                
+                <div class="w-full sm:w-[45%] pl-10 sm:pl-4 text-start order-2">
+                  <div class="bg-bgsoft rounded-2xl p-6 border border-bordersoft transition-all duration-300 hover:border-accent hover:shadow-sm">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-accent text-white text-[10px] font-mono tracking-wider mb-3">2017 - 2021</span>
+                    <h3 class="font-display font-bold text-lg text-primary">Office Manager & Board Liaison</h3>
+                    <p class="text-xs text-accent font-semibold mt-1 font-mono">Apex Ventures Group</p>
+                    <p class="text-sm text-gray-600 leading-relaxed mt-3">Supervised administrative staff, standardized document lifecycle systems, coordinated national corporate summits, and drafted sensitive governance briefs for the executive board.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timeline Milestone 3 -->
+              <div class="relative flex flex-col sm:flex-row items-stretch sm:justify-between group">
+                <div class="absolute left-4 sm:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-white shadow -translate-x-1/2 top-4 z-10 transition-transform duration-300 group-hover:scale-125"></div>
+                
+                <div class="w-full sm:w-[45%] pl-10 sm:pl-0 sm:text-right text-start order-2 sm:order-1">
+                  <div class="bg-bgsoft rounded-2xl p-6 border border-bordersoft transition-all duration-300 hover:border-primary hover:shadow-sm">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-primary text-white text-[10px] font-mono tracking-wider mb-3">2013 - 2017</span>
+                    <h3 class="font-display font-bold text-lg text-primary">Executive Secretary</h3>
+                    <p class="text-xs text-accent font-semibold mt-1 font-mono">Prime Executive Solutions</p>
+                    <p class="text-sm text-gray-600 leading-relaxed mt-3">Managed calendar optimizations for three major managing directors, handled travel logistics, and established the secure filing infrastructure still in use today.</p>
+                  </div>
+                </div>
+                
+                <div class="hidden sm:block w-[10%]"></div>
+                <div class="hidden sm:block w-[45%] order-3"></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ADMINISTRATIVE TECH & SOFT SKILLS SECTION -->
+      <section id="skills" class="py-16 sm:py-24 bg-bgsoft border-t border-bordersoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-primary">Administrative Systems & Soft Skills</h2>
+            <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed">
+              Combining modern digital platforms with unmatched diplomacy and organizational precision.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <!-- Systems & Softwares -->
+            <div class="space-y-6 text-start">
+              <h3 class="font-display font-bold text-xl text-primary border-b border-bordersoft pb-3 flex items-center gap-2">
+                <i data-lucide="cpu" class="w-5 h-5 text-accent"></i>
+                <span>Executive Tools</span>
+              </h3>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">Microsoft 365</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">Word, Excel, Outlook</p>
+                  </div>
+                </div>
+                
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="folder" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">Google Workspace</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">Drive, Docs, Sheets</p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">SAP ERP Suite</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">Expense & Operations</p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">Adobe Acrobat Pro</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">DocuSign & Security</p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">Calendly & Zoom</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">Scheduling & Meetings</p>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-white border border-bordersoft flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-lightBlue text-primary flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="check-square" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-bold text-gray-800">Asana & Trello</h4>
+                    <p class="text-[10px] text-gray-500 font-mono">Workflow Management</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soft & Diplomacy Skills -->
+            <div class="space-y-6 text-start">
+              <h3 class="font-display font-bold text-xl text-primary border-b border-bordersoft pb-3 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-accent"></i>
+                <span>Core Competencies</span>
+              </h3>
+              
+              <div class="space-y-4">
+                <!-- Skill 1 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-bold text-gray-700">Gatekeeping & C-Suite Shielding</span>
+                    <span class="text-accent font-semibold">100%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-bordersoft">
+                    <div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 100%;"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-bold text-gray-700">Diplomacy & Stakeholder Relations</span>
+                    <span class="text-accent font-semibold">95%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-bordersoft">
+                    <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 95%;"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-bold text-gray-700">Minute-Taking & Brief Drafting</span>
+                    <span class="text-accent font-semibold">98%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-bordersoft">
+                    <div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 98%;"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-bold text-gray-700">Travel & Logistics Blueprinting</span>
+                    <span class="text-accent font-semibold">90%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-bordersoft">
+                    <div class="h-full bg-accent rounded-full transition-all duration-1000" style="width: 90%;"></div>
+                  </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-sm">
+                    <span class="font-bold text-gray-700">Crisis & Rapid Re-scheduling</span>
+                    <span class="text-accent font-semibold">100%</span>
+                  </div>
+                  <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-bordersoft">
+                    <div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / CONSULTATION SECTION -->
+      <section id="contact" class="py-16 sm:py-24 bg-white border-t border-bordersoft">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+          
+          <div class="bg-bgsoft rounded-3xl p-6 sm:p-10 border border-bordersoft shadow-lg space-y-8">
+            <!-- Header inside Box -->
+            <div class="text-center space-y-3">
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-primary">Connect for Executive Support</h2>
+              <div class="w-12 h-1 bg-accent mx-auto rounded-full"></div>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                Establish contact to discuss strategic office coordination, C-suite support, or administrative consultation.
+              </p>
+            </div>
+
+            <!-- Fully Functional Local Form -->
+            <form onsubmit="handleFormSubmit(event)" class="space-y-5 text-start" id="contact-form">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-primary font-mono">Full Name / Organization</label>
+                  <input required type="text" id="form-input-name" class="w-full px-4 py-3 rounded-xl border border-bordersoft bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm" placeholder="e.g. Executive Directorate">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-primary font-mono">Professional Email Address</label>
+                  <input required type="email" id="form-input-email" class="w-full px-4 py-3 rounded-xl border border-bordersoft bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm" placeholder="e.g. general@holdings.com">
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-primary font-mono">Purpose of Engagement</label>
+                <input required type="text" id="form-input-subject" class="w-full px-4 py-3 rounded-xl border border-bordersoft bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm" placeholder="e.g. Executive Secretary Hiring / Advisory">
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-primary font-mono">Message / Inquiry Details</label>
+                <textarea required id="form-input-message" rows="4" class="w-full px-4 py-3 rounded-xl border border-bordersoft bg-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm" placeholder="State requirements or calendar proposals here..."></textarea>
+              </div>
+
+              <button type="submit" class="w-full px-6 py-4 rounded-xl bg-accent hover:bg-amber-800 text-white font-semibold shadow hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer" id="form-submit-btn">
+                <span>Transmit Message</span>
+                <i data-lucide="send" class="w-4.5 h-4.5"></i>
+              </button>
+            </form>
+
+            <!-- Success Overlay Notification (Hidden by default) -->
+            <div id="success-notification" class="hidden bg-white border border-emerald-200 rounded-2xl p-6 text-center space-y-4 shadow-md fade-in">
+              <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-primary">Transmission Complete</h3>
+              <p class="text-sm text-gray-600">
+                Transmission Successful. Amal will review your inquiry with high priority.
+              </p>
+              <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-lg bg-primary text-white text-xs font-medium hover:bg-darkBlue transition-all duration-300 cursor-pointer">
+                Send Another Message
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PRESTIGIOUS TECH/DESIGN FOOTER -->
+    <footer class="bg-primary text-white border-t border-darkBlue py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-white/10 pb-8 mb-8 text-start">
+          
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 glow-pulse"></span>
+              <span class="font-mono text-xs text-gray-300">OFFICE SYSTEM: ONLINE</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed font-mono">
+              IP PROTOCOL GATEWAY: SECURED <br />
+              COMPLIANCE AUDIT: 2026.1 <br />
+              DATA INTEGRITY: VERIFIED
+            </p>
+          </div>
+
+          <!-- Designer credit & mailto link styled elegantly with terracotta -->
+          <div class="md:text-right text-start space-y-1.5 font-mono text-xs">
+            <p class="text-gray-200">
+              Designed & Developed by Raghad Alqarni. <br class="hidden sm:block" />
+              All Rights Reserved © 2026.
+            </p>
+            <p class="text-gray-300">
+              Contact Designer:
+              <a href="mailto:raghadalqarni201@gmail.com" class="text-accent hover:text-white underline transition-colors font-bold ml-1">
+                raghadalqarni201@gmail.com
+              </a>
+            </p>
+          </div>
+
+        </div>
+
+        <!-- System operational stamps -->
+        <div class="flex flex-col sm:flex-row justify-between items-center text-[10px] font-mono text-gray-400 space-y-4 sm:space-y-0">
+          <div class="flex gap-4">
+            <span>[ PORTFOLIO STATUS: ACTIVE ]</span>
+            <span>[ ENCRYPTION: SHA-256 ]</span>
+          </div>
+          <div>
+            <span>
+              SYSTEM UTC CLOCK:
+              <span id="system-utc">--:--:--</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lucide Icons Library and Core JavaScript State -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // 1. Bullet Points for Competency Cards
+      const competencyBullets = {
+        comp1: [
+          "Precision time-blocking & buffer management",
+          "Strategic prioritization of VIP engagements",
+          "Seamless multi-zone schedule synchronization"
+        ],
+        comp2: [
+          "Board liaison & advisory committee facilitation",
+          "Elite corporate diplomacy & stakeholder relations",
+          "Executive decision support & dossier preparation"
+        ],
+        comp3: [
+          "Secure digital filing & encryption compliance",
+          "Corporate minutes & executive briefs drafting",
+          "Absolute data privacy & NDA management"
+        ],
+        comp4: [
+          "Bespoke international travel blueprints",
+          "VIP hospitality & high-level protocol coordination",
+          "Large-scale corporate summits & board retreats"
+        ]
+      };
+
+      // 2. Initialize Clocks & Timezone Display
+      function updateClocks() {
+        const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+        
+        // GMT / London (with Summer Time compensation BST)
+        const londonTime = new Date().toLocaleTimeString('en-US', { ...options, timeZone: 'Europe/London' });
+        // EST / New York
+        const estTime = new Date().toLocaleTimeString('en-US', { ...options, timeZone: 'America/New_York' });
+        // GST / Dubai
+        const gstTime = new Date().toLocaleTimeString('en-US', { ...options, timeZone: 'Asia/Dubai' });
+        // System UTC Clock
+        const utcTime = new Date().toUTCString().slice(17, 25);
+
+        document.getElementById('clock-gmt').textContent = londonTime;
+        document.getElementById('clock-est').textContent = estTime;
+        document.getElementById('clock-gst').textContent = gstTime;
+        document.getElementById('system-utc').textContent = utcTime;
+      }
+
+      // 3. Inject competency bullets with custom Adobe Terracotta checkmarks
+      function injectCompetencyChecklists() {
+        for (let i = 1; i <= 4; i++) {
+          const container = document.getElementById(`comp${i}-bullets`);
+          if (container) {
+            container.innerHTML = '';
+            const bullets = competencyBullets[`comp${i}`];
+            
+            bullets.forEach((text) => {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-3';
+              
+              // Vector checkmark styled with the Terracotta color (#A4623C)
+              li.innerHTML = `
+                <svg class="w-4 h-4 text-accent mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-sm text-gray-700 leading-relaxed font-sans">${text}</span>
+              `;
+              container.appendChild(li);
+            });
+          }
+        }
+      }
+
+      // 4. Contact Form Handling (With dynamic feedback/modal)
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        
+        const submitBtn = document.getElementById('form-submit-btn');
+        const originalText = submitBtn.innerHTML;
+        
+        // Show transmitting status
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <span>Transmitting...</span>
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        `;
+
+        // Simulate secure communications server delay (850ms)
+        setTimeout(() => {
+          // Hide form & show success card
+          document.getElementById('contact-form').classList.add('hidden');
+          document.getElementById('success-notification').classList.remove('hidden');
+          
+          // Re-enable button state
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }, 850);
+      }
+
+      // Reset contact form to input state
+      function resetContactForm() {
+        document.getElementById('form-input-name').value = '';
+        document.getElementById('form-input-email').value = '';
+        document.getElementById('form-input-subject').value = '';
+        document.getElementById('form-input-message').value = '';
+        
+        document.getElementById('success-notification').classList.add('hidden');
+        document.getElementById('contact-form').classList.remove('hidden');
+      }
+
+      // 5. Initialize Page Lifecycle
+      window.addEventListener('DOMContentLoaded', () => {
+        // Inject bullets
+        injectCompetencyChecklists();
+        
+        // Run clocks and set to interval
+        updateClocks();
+        setInterval(updateClocks, 1000);
+        
+        // Create vector icons
+        lucide.createIcons();
+      });
+    </script>
+  </body>
+</html>
